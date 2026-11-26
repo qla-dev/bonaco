@@ -27,6 +27,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [ddOpen, setDdOpen] = useState(false);
+  const [homeNavigation, setHomeNavigation] = useState(0);
   const desktopDropdown = useRef<HTMLDivElement>(null);
   const mobileDropdown = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
@@ -60,6 +61,11 @@ export default function Header() {
     };
   }, [open]);
 
+  // Run after menu cleanup so closing the mobile menu cannot restore the old position.
+  useEffect(() => {
+    if (homeNavigation) scrollToY(0);
+  }, [homeNavigation]);
+
   const routePath = pathname.replace(/\/?$/, '/');
   const overview = { to: '/sta-nudimo/', bs: 'Šta nudimo', en: 'Services', color: '#f5862a' };
   const offerLinks = NAV_OFFER.map(n => n.to === '/bonexis/' ? { ...n, bs: 'Bonexis', en: 'Bonexis' } : n);
@@ -82,7 +88,12 @@ export default function Header() {
       <div className="header-shell">
       <div className="container header-inner">
         <div className="header-brand">
-          <Link to={home} className="logo" aria-label={t('Bonaco — početna', 'Bonaco — home')} aria-current={pathname === home ? 'page' : undefined}><BrandLogo /></Link>
+          <Link to={home} className="logo" aria-label={t('Bonaco — početna', 'Bonaco — home')} aria-current={pathname === home ? 'page' : undefined} onClick={event => {
+            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            setOpen(false);
+            setDdOpen(false);
+            setHomeNavigation(count => count + 1);
+          }}><BrandLogo /></Link>
           {pathname !== home && <span className="header-current" aria-label={t('Trenutna stranica: ', 'Current page: ') + currentLabel}>{currentLabel}</span>}
         </div>
         <nav className="main-nav" aria-label={t('Glavni meni', 'Main menu')}>

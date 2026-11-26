@@ -59,7 +59,41 @@ html:has(.ref-jobs) { --control-accent: #f5f5f4; }
   padding: 0;
 }
 #root .voices-pause { min-height: 44px; padding: 10px 16px; font: 500 1rem/1.4 var(--font-body); }
-#root .reel-sound { width: auto; gap: 8px; padding: 10px 16px; font: 500 1rem/1.4 var(--font-body); }
+#root .reel-sound { width: 44px; height: 44px; padding: 0; font-size: 22px; line-height: 1; }
+#root .contact-form .consent > input {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-content: center;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  margin: 2px 0 0;
+  border: 1px solid var(--control-border);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  box-shadow: none;
+  outline: none;
+  cursor: pointer;
+}
+#root .contact-form .consent > input::after {
+  content: '';
+  width: 8px;
+  height: 4px;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-1px) rotate(-45deg);
+  visibility: hidden;
+}
+#root .contact-form .consent > input:checked { border-color: var(--control-accent); }
+#root .contact-form .consent > input:checked::after { visibility: visible; }
+#root .contact-form .consent:hover > input { border-color: var(--control-accent); }
+#root .contact-form .consent > input:focus-visible {
+  outline: 2px solid var(--control-accent);
+  outline-offset: 3px;
+}
 #root :is(.main-nav a, .mobile-menu nav a, .offer-navigation-trigger, .lang-switch a) { border-color: transparent; }
 #root :is(.main-nav a, .mobile-menu nav a)::after { display: none; }
 #root :is(.btn, .ref-pill, .ref-text-link, .text-link, .offer-card-action) svg { color: currentColor; flex-shrink: 0; }

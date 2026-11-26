@@ -118,6 +118,10 @@
   #root .ref-case-copy > .ref-tags { margin: 0 0 24px; }
   #root .ref-case-copy > .ref-case-summary { margin-top: 0; }
 
+  /* Percentage grid row gaps overflow auto-height sections on narrow screens. */
+  #root .ref-contact-layout { row-gap: 32px; padding-bottom: 56px; }
+  #root .ref-contact-copy { padding-bottom: 0; }
+
   #root .ref-footer .footer-column h2,
   #root .ref-footer .footer-signature { color: #f5862a; }
 }

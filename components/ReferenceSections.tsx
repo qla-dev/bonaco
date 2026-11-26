@@ -13,8 +13,8 @@ import BrandLogo from './BrandLogo';
 import PoslovniOglasiLogo from './PoslovniOglasiLogo';
 import CircleMosaic from './CircleMosaic';
 
-export function EditorialIntro({label,title,children,id,secondary=false}:{label:string;title:ReactNode;children?:ReactNode;id?:string;secondary?:boolean}) {
- const Heading=secondary?'h2':'h1'; return <section className="ref-intro ref-wrap" id={id}><p className="ref-eyebrow"><i/>{label}</p><div><Heading>{title}</Heading>{children}</div></section>;
+export function EditorialIntro({label,title,children,id,secondary=false}:{label?:string;title:ReactNode;children?:ReactNode;id?:string;secondary?:boolean}) {
+ const Heading=secondary?'h2':'h1'; return <section className="ref-intro ref-wrap" id={id}>{label && <p className="ref-eyebrow"><i/>{label}</p>}<div><Heading>{title}</Heading>{children}</div></section>;
 }
 export function CirclePhoto({src,alt,position='50% 50%',contain=false,scale=1}:{src:string;alt:string;position?:string;contain?:boolean;scale?:number}) {
  return <CircleMosaic src={src} alt={alt} position={position} contain={contain} scale={scale} />;

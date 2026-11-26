@@ -217,8 +217,8 @@ export const PORTFOLIO_2026: Project[] = [
       "Društvene mreže",
       "Foto i video"
     ],
-    "cover": "/media/portfolio/cover-omega-orasi.webp",
-    "coverAlt": "OraSì napitak od badema i kafa",
+    "cover": "/media/portfolio/omega-orasi-banner-v33.webp",
+    "coverAlt": "OraSì napitak od soje i deserti s borovnicama",
     "summary": "Produktni vizuali i sadržaj za društvene mreže OraSì brenda iz Omega portfolija.",
     "task": "Predstaviti OraSì proizvode kroz povezanu produktnu fotografiju i sadržaj za društvene mreže.",
     "work": [
@@ -230,7 +230,7 @@ export const PORTFOLIO_2026: Project[] = [
       "title": "Product. Story. Everyday life.",
       "summary": "Product visuals and social content for OraSì, part of the Omega portfolio.",
       "task": "Present OraSì products through connected product photography and social content.",
-      "coverAlt": "Omega · OraSì — selected project",
+      "coverAlt": "OraSì soy drink and blueberry desserts",
       "work": [
         "Social media planning",
         "Product visuals and brand communication"
@@ -245,8 +245,8 @@ export const PORTFOLIO_2026: Project[] = [
     "categories": [
       "Društvene mreže"
     ],
-    "cover": "/media/portfolio/cover-flok.webp",
-    "coverAlt": "Flok, turistički smještaj",
+    "cover": "/media/portfolio/flok-banner-v33.webp",
+    "coverAlt": "Flok — enterijer apartmana s galerijom",
     "summary": "Društvene mreže za turistički brend, s vizualima destinacija i smještaja u Sarajevu, Zagrebu i na Pagu.",
     "task": "Društvene mreže za turistički brend, s vizualima destinacija i smještaja u Sarajevu, Zagrebu i na Pagu.",
     "work": [
@@ -258,7 +258,7 @@ export const PORTFOLIO_2026: Project[] = [
       "title": "Places worth travelling for.",
       "summary": "Social content for a travel brand, featuring destinations and accommodation in Sarajevo, Zagreb and Pag.",
       "task": "Social content for a travel brand, featuring destinations and accommodation in Sarajevo, Zagreb and Pag.",
-      "coverAlt": "Flok — selected project",
+      "coverAlt": "Flok — apartment interior with a mezzanine",
       "work": [
         "Social media creative",
         "Accommodation and destination content"
@@ -600,8 +600,8 @@ export const PORTFOLIO_2026: Project[] = [
     "categories": [
       "Grafički dizajn"
     ],
-    "cover": "/media/portfolio/wine-fest-poster-2025.webp",
-    "coverAlt": "Summer Wine Lounge — odabrani rad",
+    "cover": "/media/portfolio/summer-wine-banner-2025-v33.webp",
+    "coverAlt": "Summer Wine Lounge 2025 — festivalski banner",
     "summary": "Plakat za Summer Wine Lounge 2025 na platou Skenderija. Vinski motivi, tople boje i jasna tipografija povezuju atmosferu događaja s informacijama o programu.",
     "task": "Plakat za Summer Wine Lounge 2025 na platou Skenderija. Vinski motivi, tople boje i jasna tipografija povezuju atmosferu događaja s informacijama o programu.",
     "work": [
@@ -611,7 +611,7 @@ export const PORTFOLIO_2026: Project[] = [
     "results": [],
     "en": {
       "title": "The colours of a summer wine festival.",
-      "coverAlt": "Summer Wine Lounge — selected work",
+      "coverAlt": "Summer Wine Lounge 2025 — festival banner",
       "summary": "Poster design for Summer Wine Lounge 2025 at Skenderija. Wine motifs, warm colours and clear typography connect the atmosphere with event information.",
       "task": "Poster design for Summer Wine Lounge 2025 at Skenderija. Wine motifs, warm colours and clear typography connect the atmosphere with event information.",
       "work": [
