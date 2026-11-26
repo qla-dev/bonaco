@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import SEO from '../components/SEO';
@@ -6,6 +6,7 @@ import { ClientClouds, ContactBand } from '../components/ReferenceSections';
 import ServicePhoto from '../components/ServicePhoto';
 import { SERVICES, SERVICE_INCLUDES } from '../data/services';
 import { tr, useLang } from '../lib/i18n';
+import { getScrollY, scrollToY } from '../lib/scroller';
 
 const photos: Record<string, {src:string; position:string; mobilePosition:string; artwork:boolean; bs:string; en:string}> = {
   "strategija-kampanje": {
@@ -69,30 +70,43 @@ const photos: Record<string, {src:string; position:string; mobilePosition:string
 export default function ServicesPage() {
   const { t, to, lang } = useLang();
   const { hash } = useLocation();
+  const [openService, setOpenService] = useState<string | null>(SERVICES[0]?.slug ?? null);
+  const openedSummary = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    const summary = openedSummary.current;
+    openedSummary.current = null;
+    if (!openService || !summary) return;
+    const top = summary.getBoundingClientRect().top;
+    const headerBottom = document.querySelector('.header-shell')?.getBoundingClientRect().bottom ?? 0;
+    if (top < headerBottom + 16) scrollToY(getScrollY() + top - headerBottom - 16);
+  }, [openService]);
   useEffect(() => {
     if (!hash) return;
-    const section = document.getElementById(decodeURIComponent(hash.slice(1)));
-    if (section instanceof HTMLDetailsElement) section.open = true;
+    const slug = decodeURIComponent(hash.slice(1));
+    if (SERVICES.some(service => service.slug === slug)) setOpenService(slug);
   }, [hash]);
   return (
     <div className="ref-page ref-marketing">
       <SEO title="Bonaco marketing" description={t('Strategija, društvene mreže, dizajn, produkcija, web i oglašavanje.', 'Strategy, social media, design, production, web and advertising.')} />
       <section className="ref-wrap ref-service-hero">
         <div>
-          <p className="ref-eyebrow">Bonaco marketing</p>
           <h1>{t('Sve počinje', 'It all starts')}<br /><span>{t('dobrom idejom.', 'with a good idea.')}</span></h1>
           <p>{t('Dajemo joj strategiju, oblik, glas i publiku. Povezujemo usluge prema onome što vašem brendu treba, od prve kampanje do kontinuirane komunikacije na više kanala.', 'We turn ideas into a clear strategy, distinctive design and content that reaches the right people. From your first campaign to your everyday brand presence, we bring the right skills together.')}</p>
         </div>
       </section>
       <section className="ref-wrap ref-service-list" aria-labelledby="marketing-services-heading">
-        <header className="service-list-heading"><p className="ref-eyebrow">{t('Bonaco marketing', 'Bonaco marketing')}</p><h2 id="marketing-services-heading">{t('Usluge za vašu ideju.', 'Services for your idea.')}</h2></header>
-        {SERVICES.map((service, index) => {
+        <header className="service-list-heading"><h2 id="marketing-services-heading">{t('Usluge za vašu ideju.', 'Services for your idea.')}</h2></header>
+        {SERVICES.map(service => {
           const translated = tr(service, lang);
           const includes = SERVICE_INCLUDES[service.slug];
           const photo = photos[service.slug];
           return (
-            <details id={service.slug} key={service.slug} open={index === 0}>
-              <summary><h2>{translated.title}</h2><ChevronDown className="service-chevron" size={22} aria-hidden="true" /></summary>
+            <details id={service.slug} key={service.slug} open={openService === service.slug}>
+              <summary onClick={event => {
+                event.preventDefault();
+                openedSummary.current = openService !== service.slug ? event.currentTarget : null;
+                setOpenService(current => current === service.slug ? null : service.slug);
+              }}><h2>{translated.title}</h2><ChevronDown className="service-chevron" size={22} aria-hidden="true" /></summary>
               <div className="ref-service-content">
                 <div>
                   <p className="service-lead">{translated.short}</p>
