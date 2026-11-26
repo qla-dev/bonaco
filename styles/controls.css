@@ -1,0 +1,124 @@
+/* Shared controls for every route, including legacy pages and both languages.
+   Keep this stylesheet last: page styles may arrange controls, never recolour them. */
+:root { --control-accent: #f5862a; --control-border: #ffffff45; }
+html[data-brand='bonexis'] { --control-accent: #009d9a; }
+html:has(.ref-jobs) { --control-accent: #f5f5f4; }
+#root .offer-card { --control-accent: var(--offer-color); }
+#root .contact-form, #root .chip,
+#root .offer-navigation-trigger, #root .nav-dd-panel a, #root .mobile-dd-panel a {
+  --control-accent: var(--selection-color, #f5862a);
+}
+#root .lang-switch { --control-accent: #f5f5f4; }
+
+/* Text actions, choices and compact controls share the same surface and states.
+   Image cards, brand circles and editorial headline links retain their layouts. */
+#root :where(.btn, .ref-pill, .ref-text-link, .text-link, .offer-card-action,
+  .chip, .project-filters button, .ref-filters button,
+  .icon-btn, .project-pagination button, .cloud-pause, .voices-pause,
+  .reel-sound, .reel-pause, .ref-lb-close, .ref-lb-prev, .ref-lb-next,
+  .main-nav a, .mobile-menu nav a, .offer-navigation-trigger, .lang-switch a) {
+  box-sizing: border-box;
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: none;
+  cursor: pointer;
+  transition: border-color .18s ease, box-shadow .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root :is(.btn, .ref-pill, .ref-text-link, .text-link, .offer-card-action) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 22px;
+  border-color: var(--control-accent);
+  font: 500 1rem/1.4 var(--font-body);
+  text-align: center;
+  white-space: normal;
+}
+#root :is(.chip, .project-filters button, .ref-filters button) {
+  min-height: 44px;
+  padding: 9px 15px;
+  font: 500 1rem/1.5 var(--font-body);
+}
+#root :is(.icon-btn, .project-pagination button, .cloud-pause,
+  .reel-sound, .reel-pause, .ref-lb-close, .ref-lb-prev, .ref-lb-next) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+#root .voices-pause { min-height: 44px; padding: 10px 16px; font: 500 1rem/1.4 var(--font-body); }
+#root .reel-sound { width: auto; gap: 8px; padding: 10px 16px; font: 500 1rem/1.4 var(--font-body); }
+#root :is(.main-nav a, .mobile-menu nav a, .offer-navigation-trigger, .lang-switch a) { border-color: transparent; }
+#root :is(.main-nav a, .mobile-menu nav a)::after { display: none; }
+#root :is(.btn, .ref-pill, .ref-text-link, .text-link, .offer-card-action) svg { color: currentColor; flex-shrink: 0; }
+
+#root :is(.chip, .project-filters button, .ref-filters button,
+  .main-nav a, .mobile-menu nav a, .offer-navigation-trigger, .lang-switch a,
+  .voices-pause, .cloud-pause, .reel-sound):is(.active, .is-on, [aria-pressed='true'], [aria-selected='true'], [aria-current='page'], [aria-current='true']) {
+  border-color: var(--control-accent);
+  background: transparent;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Hover and keyboard focus use the same brand outline, never a coloured fill. */
+@media (hover: hover) {
+  #root :is(.btn, .ref-pill, .ref-text-link, .text-link, .offer-card-action,
+    .chip, .project-filters button, .ref-filters button,
+    .icon-btn, .project-pagination button, .cloud-pause, .voices-pause,
+    .reel-sound, .reel-pause, .ref-lb-close, .ref-lb-prev, .ref-lb-next,
+    .main-nav a, .mobile-menu nav a, .offer-navigation-trigger, .lang-switch a):hover:not(:disabled):not([aria-disabled='true']),
+  #root .offer-card:hover .offer-card-action {
+    border-color: var(--control-accent);
+    background: transparent;
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 0 0 1px var(--control-accent);
+  }
+}
+#root :is(.btn, .ref-pill, .ref-text-link, .text-link, .offer-card-action,
+  .chip, .project-filters button, .ref-filters button,
+  .icon-btn, .project-pagination button, .cloud-pause, .voices-pause,
+  .reel-sound, .reel-pause, .ref-lb-close, .ref-lb-prev, .ref-lb-next,
+  .main-nav a, .mobile-menu nav a, .offer-navigation-trigger, .lang-switch a):focus-visible,
+#root .chip:has(input:focus-visible),
+#root .offer-card:focus-visible .offer-card-action {
+  border-color: var(--control-accent);
+  background: transparent;
+  color: #fff;
+  text-decoration: none;
+  outline: 2px solid var(--control-accent);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+#root :is(.btn, .ref-pill, .chip, .icon-btn, .project-pagination button):is(:disabled, [aria-disabled='true']) {
+  opacity: .45;
+  cursor: not-allowed;
+  background: transparent;
+  box-shadow: none;
+}
+@media (max-width: 680px) {
+  #root .voices-pause { width: 44px; height: 44px; padding: 0; }
+}
+@media (min-width: 861px) {
+  #root .site-header .menu-toggle { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root :is(.btn, .ref-pill, .ref-text-link, .text-link, .offer-card-action, .chip,
+    .project-filters button, .ref-filters button, .icon-btn, .project-pagination button,
+    .cloud-pause, .voices-pause, .reel-sound, .reel-pause,
+    .ref-lb-close, .ref-lb-prev, .ref-lb-next, .main-nav a, .mobile-menu nav a,
+    .offer-navigation-trigger, .lang-switch a) { transition: none; }
+}

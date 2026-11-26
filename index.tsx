@@ -35,3 +35,4 @@ import './styles/project-quality.css';
 import './styles/service-strips.css';
 
 import './styles/visual-consistency.css';
+import './styles/controls.css';
