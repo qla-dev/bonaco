@@ -1,5 +1,5 @@
 import { asset } from '../lib/asset';
-import { useState, type FormEvent } from 'react';
+import { useState, type CSSProperties, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
 import { SERVICES } from '../data/services';
@@ -7,9 +7,9 @@ import { SITE } from '../data/site';
 import { tr, useLang } from '../lib/i18n';
 
 const AREAS = [
-  { id: 'Marketing', bs: 'Marketing', en: 'Marketing' },
-  { id: 'Poslovni oglasi', bs: 'Poslovni oglasi', en: 'Poslovni oglasi' },
-  { id: 'Bonexis', bs: 'Bonexis (AI rješenja)', en: 'Bonexis (AI solutions)' },
+  { id: 'Marketing', bs: 'Marketing', en: 'Marketing', color: '#f5862a' },
+  { id: 'Poslovni oglasi', bs: 'Poslovni oglasi', en: 'Poslovni oglasi', color: '#f5f5f4' },
+  { id: 'Bonexis', bs: 'Bonexis (AI rješenja)', en: 'Bonexis (AI solutions)', color: 'var(--bonexis)' },
 ] as const;
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
@@ -60,12 +60,12 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="contact-form" onSubmit={onSubmit} noValidate={false}>
+    <form className="contact-form" style={{ '--selection-color': AREAS.find(a => a.id === area)?.color || '#f5862a' } as CSSProperties} onSubmit={onSubmit} noValidate={false}>
       <fieldset className="field">
         <legend>{t('Upit se odnosi na', 'Your inquiry is about')} <span aria-hidden="true">*</span></legend>
         <div className="chips">
           {AREAS.map(a => (
-            <label key={a.id} className={`chip ${area === a.id ? 'is-on' : ''}`}>
+            <label key={a.id} className={`chip ${area === a.id ? 'is-on' : ''}`} style={{ '--selection-color': a.color } as CSSProperties}>
               <input type="radio" name="area" value={a.id} checked={area === a.id} onChange={() => setArea(a.id)} required />
               {a[lang]}
             </label>

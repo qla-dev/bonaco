@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { NAV, NAV_OFFER, SOCIAL } from '../data/site';
@@ -66,7 +66,8 @@ export default function Header() {
   const activeOffer = offerLinks.find(n => routePath.startsWith(to(n.to)));
   const offerActive = routePath === to(overview.to) || !!activeOffer;
   const offerLabel = activeOffer ? t(activeOffer.bs, activeOffer.en) : t(overview.bs, overview.en);
-  const dropdownLinks = [overview, ...offerLinks.filter(n => n.to !== activeOffer?.to)];
+  const dropdownLinks = [overview, ...offerLinks];
+  const offerStyle = { '--selection-color': activeOffer?.color || overview.color } as CSSProperties;
   const currentSection = [...NAV, overview, ...offerLinks].find(n => routePath.startsWith(to(n.to)));
   const currentLabel = currentSection ? t(currentSection.bs, currentSection.en) : pathname === home ? t('Početna', 'Home') : t('Bonaco', 'Bonaco');
 
@@ -92,11 +93,11 @@ export default function Header() {
           <div className="nav-right">
           <div ref={desktopDropdown} className="nav-dd" onKeyDown={event => { if (event.key === 'Escape') { setDdOpen(false); event.currentTarget.querySelector('button')?.focus(); } }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDdOpen(false); }}>
             <div className="nav-offer-heading">
-              <button type="button" className={`nav-offer-link offer-navigation-trigger${offerActive ? ' active' : ''}`} aria-expanded={ddOpen} aria-controls="desktop-offer-menu" onClick={() => setDdOpen(current => !current)}>{offerLabel}<ChevronDown size={15} className={ddOpen ? 'rot180' : ''} aria-hidden="true" /></button>
+              <button type="button" className={`nav-offer-link offer-navigation-trigger${offerActive ? ' active' : ''}`} style={offerStyle} aria-expanded={ddOpen} aria-controls="desktop-offer-menu" onClick={() => setDdOpen(current => !current)}>{offerLabel}<ChevronDown size={15} className={ddOpen ? 'rot180' : ''} aria-hidden="true" /></button>
             </div>
             <div id="desktop-offer-menu" hidden={!ddOpen} className={`nav-dd-panel${ddOpen ? ' is-open' : ''}`}>
               {dropdownLinks.map(n => (
-                <NavLink key={n.to} to={to(n.to)} onClick={() => setDdOpen(false)} className={({ isActive }) => (isActive ? 'active' : undefined)}>
+                <NavLink key={n.to} to={to(n.to)} style={{ '--selection-color': n.color } as CSSProperties} onClick={() => setDdOpen(false)} className={({ isActive }) => (isActive ? 'active' : undefined)}>
                   <span className="offer-dot" style={{background: n.color}} aria-hidden="true" />{t(n.bs, n.en)}
                 </NavLink>
               ))}
@@ -117,12 +118,12 @@ export default function Header() {
           <NavLink to={home} end>{t('Početna', 'Home')}</NavLink>
           <div ref={mobileDropdown} className="mobile-dd" onKeyDown={event => { if (event.key === 'Escape') { setDdOpen(false); event.currentTarget.querySelector('button')?.focus(); } }}>
             <div className="mobile-offer-heading">
-              <button type="button" className={`offer-navigation-trigger${offerActive ? ' active' : ''}`} onClick={() => setDdOpen(o => !o)} aria-expanded={ddOpen} aria-controls="mobile-offer-menu">{offerLabel}<ChevronDown size={18} className={ddOpen ? 'rot180' : ''} aria-hidden="true" /></button>
+              <button type="button" className={`offer-navigation-trigger${offerActive ? ' active' : ''}`} style={offerStyle} onClick={() => setDdOpen(o => !o)} aria-expanded={ddOpen} aria-controls="mobile-offer-menu">{offerLabel}<ChevronDown size={18} className={ddOpen ? 'rot180' : ''} aria-hidden="true" /></button>
             </div>
             {ddOpen && (
               <div id="mobile-offer-menu" className="mobile-dd-panel">
                 {dropdownLinks.map(n => (
-                  <NavLink key={n.to} to={to(n.to)} className={({ isActive }) => (isActive ? 'active' : undefined)}>
+                  <NavLink key={n.to} to={to(n.to)} style={{ '--selection-color': n.color } as CSSProperties} className={({ isActive }) => (isActive ? 'active' : undefined)}>
                     <span className="offer-dot" style={{background: n.color}} aria-hidden="true" />{t(n.bs, n.en)}
                   </NavLink>
                 ))}
