@@ -72,3 +72,7 @@ Build Bonaco.cmd
 # Latest final V23 brand film
 !public/video/bonaco-craft-v23-*.mp4
 !public/video/bonaco-craft-v23-*.webm
+
+# Final Craft V25 desktop and portrait web exports
+!public/video/bonaco-craft-v25-*.mp4
+!public/video/bonaco-craft-v25-*.webm

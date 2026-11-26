@@ -63,8 +63,8 @@
   .ref-footer-bottom { display: flex; flex-direction: column; gap: 12px; margin-top: 0; padding-top: 22px; text-align: center; }
 }
 @media (max-width: 960px) and (orientation: portrait) {
-  /* Separate 9:16 edit, centered and filling the phone without side bars. */
-  .creative-reel.hv { height: 100svh; min-height: 0; }
+  /* Preserve the complete portrait edit, including its three-panel scenes. */
+  .creative-reel.hv { height: auto; aspect-ratio: 9 / 16; min-height: 0; }
   .creative-reel .reel-picture { object-fit: cover !important; object-position: 50% 50%; }
   .creative-reel .reel-controls { bottom: max(20px, env(safe-area-inset-bottom)); }
 }

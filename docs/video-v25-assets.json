@@ -1,0 +1,117 @@
+{
+  "version": 25,
+  "assets": [
+    {
+      "kind": "video",
+      "format": "desktop",
+      "sourceHash": "2b28f628e2b72b2c2be915ae14a63b7fc6317673a2c26f6be7b33338341343c7",
+      "outputHash": "2b28f628e2b72b2c2be915ae14a63b7fc6317673a2c26f6be7b33338341343c7",
+      "bytes": 24598854,
+      "duration": 27.666666666666668,
+      "fps": 24,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "audio": true,
+      "codec": "vp9/opus",
+      "unchangedCopy": true,
+      "file": "bonaco-craft-v25-desktop.webm"
+    },
+    {
+      "kind": "poster",
+      "format": "desktop",
+      "sourceHash": "0aa3e1cfd5a2840b865bda3dad68b6505723d887a9be59cce197c99b6b7707e5",
+      "outputHash": "0aa3e1cfd5a2840b865bda3dad68b6505723d887a9be59cce197c99b6b7707e5",
+      "bytes": 321062,
+      "unchangedCopy": true,
+      "file": "bonaco-craft-v25-desktop-poster.jpg"
+    },
+    {
+      "kind": "video",
+      "format": "mobile",
+      "sourceHash": "c5b479d5429520feddc75f26aca5f1db03cdded6974e6bb32b8df0870a2191aa",
+      "outputHash": "c5b479d5429520feddc75f26aca5f1db03cdded6974e6bb32b8df0870a2191aa",
+      "bytes": 22427408,
+      "duration": 27.666666666666668,
+      "fps": 24,
+      "resolution": [
+        1080,
+        1920
+      ],
+      "audio": true,
+      "codec": "vp9/opus",
+      "unchangedCopy": true,
+      "file": "bonaco-craft-v25-mobile.webm"
+    },
+    {
+      "kind": "poster",
+      "format": "mobile",
+      "sourceHash": "fa73113590d411d3c7dc22a903307d203ad347111424961fd03ca3a434530755",
+      "outputHash": "fa73113590d411d3c7dc22a903307d203ad347111424961fd03ca3a434530755",
+      "bytes": 290438,
+      "unchangedCopy": true,
+      "file": "bonaco-craft-v25-mobile-poster.jpg"
+    },
+    {
+      "kind": "video",
+      "format": "mobile",
+      "sourceHash": "8230b6baefe0a5288c5b48f0433d679843f02982f97ad365b9322a8425f8168f",
+      "outputHash": "6b322acd2388658b59c6da80165658502dfedcaf4c1f8a24ce6c2cc0e9963137",
+      "bytes": 22766508,
+      "duration": 27.666666666666668,
+      "fps": 24,
+      "resolution": [
+        1080,
+        1920
+      ],
+      "audio": true,
+      "codec": "h264/aac",
+      "unchangedCopy": false,
+      "decodedWithoutErrors": true,
+      "encoding": "x264 slow 2-pass6400kbps, native resolution/24fps, original AAC copied, faststart",
+      "validation": {
+        "decodedWithoutErrors": true,
+        "audioPacketsIdentical": true,
+        "audioHash": "SHA256=47fb97499cef25a9609cd6a409fdc860ff221ec65c3b1a05c85e1953debdecd1",
+        "sampledVmafVsOriginal": {
+          "min": 94.846427,
+          "max": 100,
+          "mean": 98.976123,
+          "harmonic_mean": 98.952835
+        }
+      },
+      "file": "bonaco-craft-v25-mobile.mp4"
+    },
+    {
+      "kind": "video",
+      "format": "desktop",
+      "sourceHash": "69f9dc9f20cfb724be920f393e097538731bb4bcdf5d9c50794d1f2043f016f5",
+      "outputHash": "084e6395a0efad3969ef211e82ebb554e582126ca5fed6ce85861a878a9d4f75",
+      "bytes": 22782213,
+      "duration": 27.666666666666668,
+      "fps": 24,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "audio": true,
+      "codec": "h264/aac",
+      "unchangedCopy": false,
+      "decodedWithoutErrors": true,
+      "encoding": "x264 slow 2-pass6400kbps, native resolution/24fps, original AAC copied, faststart",
+      "validation": {
+        "decodedWithoutErrors": true,
+        "audioPacketsIdentical": true,
+        "audioHash": "SHA256=47fb97499cef25a9609cd6a409fdc860ff221ec65c3b1a05c85e1953debdecd1",
+        "sampledVmafVsOriginal": {
+          "min": 94.391612,
+          "max": 100,
+          "mean": 98.611746,
+          "harmonic_mean": 98.581651
+        }
+      },
+      "file": "bonaco-craft-v25-desktop.mp4"
+    }
+  ]
+}
