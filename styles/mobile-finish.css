@@ -68,3 +68,56 @@
   .creative-reel .reel-picture { object-fit: cover !important; object-position: 50% 50%; }
   .creative-reel .reel-controls { bottom: max(20px, env(safe-area-inset-bottom)); }
 }
+
+/* Phone/tablet corrections; the desktop composition stays unchanged. */
+@media (max-width: 860px) {
+  #root .brand-orbit {
+    --orbit-diameter: clamp(120px, calc((100vw - 80px) / 2), 164px);
+    min-height: 0;
+    padding: 112px 20px 48px;
+  }
+  #root .brand-orbit.is-compact { padding-block: 40px; }
+  #root .brand-orbit .orbit-branches {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: calc(var(--orbit-diameter) * 2 + 16px);
+    gap: 16px;
+    margin-inline: auto;
+  }
+  #root .brand-orbit :is(.orbit-core, .orbit-brand) {
+    box-sizing: border-box;
+    width: var(--orbit-diameter);
+    height: var(--orbit-diameter);
+    min-width: 0;
+    max-width: 100%;
+    padding: 12px;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  #root .brand-orbit .brand-logo-img { max-width: 100%; }
+  #root .brand-orbit .brand-logo-img img,
+  #root .brand-orbit .poslovni-wordmark { width: 100%; max-width: 100%; height: auto; }
+  #root .brand-orbit :is(.orbit-core, .orbit-brand) > span:last-child {
+    max-width: 100%; padding: 0; font-size: .75rem; line-height: 1.4; text-align: center;
+  }
+  #root .brand-orbit :is(.orbit-core, .orbit-brand):focus-visible {
+    outline: 2px solid #f5862a; outline-offset: 4px;
+  }
+  #root .brand-orbit .orbit-ai:focus-visible { outline-color: #009d9a; }
+  #root .brand-orbit .orbit-partner:focus-visible { outline-color: #f5f5f4; }
+  #root .brand-orbit .orbit-rings { pointer-events: none; }
+  #root .brand-orbit h1 { font-size: clamp(28px, 8vw, 40px); margin-block: 28px; }
+  #root .ref-about > .ref-intro > .ref-eyebrow { display: none; }
+
+  #root .ref-case-intro { display: flex; flex-direction: column; gap: 24px; }
+  #root .ref-case-intro > .project-cover { margin: 0; }
+  #root .ref-case-copy > .ref-tags { margin: 0 0 24px; }
+  #root .ref-case-copy > .ref-case-summary { margin-top: 0; }
+
+  #root .ref-footer .footer-column h2,
+  #root .ref-footer .footer-signature { color: #f5862a; }
+}

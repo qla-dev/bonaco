@@ -118,7 +118,7 @@ export default function Header() {
           <NavLink to={home} end>{t('Početna', 'Home')}</NavLink>
           <div ref={mobileDropdown} className="mobile-dd" onKeyDown={event => { if (event.key === 'Escape') { setDdOpen(false); event.currentTarget.querySelector('button')?.focus(); } }}>
             <div className="mobile-offer-heading">
-              <button type="button" className={`offer-navigation-trigger${offerActive ? ' active' : ''}`} style={offerStyle} onClick={() => setDdOpen(o => !o)} aria-expanded={ddOpen} aria-controls="mobile-offer-menu">{offerLabel}<ChevronDown size={18} className={ddOpen ? 'rot180' : ''} aria-hidden="true" /></button>
+              <button type="button" className={`offer-navigation-trigger${offerActive && !ddOpen ? ' active' : ''}`} style={offerStyle} onClick={() => setDdOpen(o => !o)} aria-expanded={ddOpen} aria-controls="mobile-offer-menu">{offerLabel}<ChevronDown size={18} className={ddOpen ? 'rot180' : ''} aria-hidden="true" /></button>
             </div>
             {ddOpen && (
               <div id="mobile-offer-menu" className="mobile-dd-panel">

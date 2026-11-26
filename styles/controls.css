@@ -115,6 +115,26 @@ html:has(.ref-jobs) { --control-accent: #f5f5f4; }
 @media (min-width: 861px) {
   #root .site-header .menu-toggle { display: none; }
 }
+@media (max-width: 860px) {
+  #root .site-header .mobile-menu nav { align-items: stretch; }
+  #root .site-header .mobile-menu nav > a,
+  #root .site-header .mobile-dd,
+  #root .site-header .mobile-offer-heading,
+  #root .site-header .mobile-offer-heading > .offer-navigation-trigger,
+  #root .site-header .mobile-dd-panel a { width: 100%; }
+  #root .site-header .mobile-dd-panel {
+    padding: 6px 0;
+    margin-block: 8px;
+    gap: 4px;
+    background: #ffffff0d;
+    border-radius: 22px;
+  }
+  /* Expansion is neutral; only the current destination gets a brand outline. */
+  #root .site-header .mobile-menu .mobile-offer-heading > .offer-navigation-trigger[aria-expanded='true'] {
+    border-color: transparent;
+    box-shadow: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   #root :is(.btn, .ref-pill, .ref-text-link, .text-link, .offer-card-action, .chip,
     .project-filters button, .ref-filters button, .icon-btn, .project-pagination button,
