@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pause, Play } from 'lucide-react';
+import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { asset } from '../lib/asset';
 import { useLang } from '../lib/i18n';
 import { HERO_MEDIA } from '../data/heroMedia';
@@ -45,7 +45,7 @@ export default function HeroReel() {
         if (ref.current) { ref.current.muted = next; if (!paused) void ref.current.play().catch(() => setPaused(true)); }
         setMuted(next);
       }} aria-label={muted ? t('Uključi muziku', 'Enable music') : t('Isključi muziku', 'Mute music')}>
-        <span aria-hidden="true">{muted ? '🔇' : '🔊'}</span>
+        {muted ? <VolumeX size={20} aria-hidden="true" /> : <Volume2 size={20} aria-hidden="true" />}
       </button>
       <button className="reel-pause" type="button" onClick={() => setPaused(p => !p)}
         aria-label={paused ? t('Pokreni video', 'Play film') : t('Pauziraj video', 'Pause film')}>

@@ -1,5 +1,5 @@
 import { asset } from '../lib/asset';
-import { WEB_PREVIEWS, PANEL_PREVIEWS, projectNeedsFrame } from '../data/projectPresentation';
+import { WEB_PREVIEWS, PANEL_PREVIEWS, BANNER_COVERS, projectNeedsFrame } from '../data/projectPresentation';
 import type { Project } from '../types';
 import FramedImage from './FramedImage';
 import ImageRipple from './ImageRipple';
@@ -8,6 +8,11 @@ import ImageRipple from './ImageRipple';
 export default function ProjectVisual({ project, alt, loading = 'lazy', ripple = false }: {
   project: Project; alt: string; loading?: 'lazy' | 'eager'; ripple?: boolean;
 }) {
+  const banner = BANNER_COVERS[project.slug];
+  if (banner) return <div className={'project-visual project-visual-banner' + (banner.wide ? ' project-visual-banner-wide' : '')}>
+    <img className="project-banner-image" src={asset(project.cover)} alt={alt} loading={loading} decoding="async" style={{objectPosition: banner.position}} />
+    {ripple && <ImageRipple target=".project-banner-image" />}
+  </div>;
   const screen = WEB_PREVIEWS[project.slug];
   if (screen) return <div className="project-visual project-visual-laptop">
     <img className="project-visual-backdrop" src={asset(screen)} alt="" aria-hidden="true" loading={loading} />

@@ -23,6 +23,13 @@ export const STRIP_FOCUS: Record<string, { desktop: string; mobile: string }> = 
 };
 export const STRIP_FULL_ARTWORK = ['symbol-dzeko', 'symbol-dukserice', 'symbol-tas', 'summer-lounge-identitet', 'summer-wine-lounge', 'rooms-hr', 'skuter', 'bunjo-grupacija', 'max-media', 'opel-dooh', 'zmaj', 'jovs-bilbordi', 'ecomm', 'omega-orasi', 'omega-zelene-doline', 'flok', 'peoples'];
 
+// Supplied banners fill their image window without a nested frame or backdrop.
+export const BANNER_COVERS: Record<string, { position: string; wide?: boolean }> = {
+  'omega-orasi': { position: '50% 30%' },
+  'flok': { position: '50% 72%' },
+  'summer-wine-lounge': { position: '50% 50%', wide: true },
+};
+
 export function projectNeedsFrame(project: Pick<Project, 'slug' | 'categories'>) {
   return STRIP_FULL_ARTWORK.includes(project.slug) || project.categories.some(category => ['Grafički dizajn', 'Web dizajn', 'OOH / DOOH', 'Kampanje'].includes(category));
 }

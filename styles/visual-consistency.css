@@ -82,6 +82,16 @@ a.offer-card { cursor: pointer; }
 /* Keep photo bounds equal to the strip; intrinsic grid sizing otherwise defeats focal cropping. */
 .project-visual > img.project-visual-photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; min-height: 0; padding: 0; object-fit: cover; object-position: var(--strip-focus, 50% 50%); }
 .project-cover .project-visual > img.project-visual-photo { object-fit: contain; }
+.project-visual-banner > img.project-banner-image {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  max-width: none; padding: 0; object-fit: cover;
+}
+/* The wide artwork keeps its complete composition when a tall crop would cut its title. */
+.ref-case-intro .project-cover:has(.project-visual-banner-wide) { height: auto; aspect-ratio: 2400 / 647; }
+@media (max-width: 680px) {
+  .project-strip-artwork:has(.project-visual-banner-wide) { height: auto; grid-template-rows: auto 122px; }
+  .project-strip-artwork .project-visual-banner-wide { height: auto; aspect-ratio: 2400 / 647; }
+}
 @media (max-width:680px) { .project-visual > img.project-visual-photo { object-position: var(--strip-focus-mobile, 50% 50%); } }
 
 /* Consistent outline-only selections, with each offer's own accent. */
