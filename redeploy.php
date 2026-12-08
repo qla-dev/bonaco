@@ -141,6 +141,12 @@ $isQlaPreview = in_array($requestHost, ['qla.dev', 'www.qla.dev'], true)
     && str_starts_with($requestUri, '/bonaco/');
 $buildScript = $isQlaPreview ? 'build:qla' : 'build';
 
+// Limit esbuild's Go scheduler on shared hosts with a low process limit.
+$goMaxProcs = getenv('GOMAXPROCS');
+if ($goMaxProcs === false || $goMaxProcs === '') {
+    putenv('GOMAXPROCS=2');
+}
+
 $commands = [
     ['label' => 'Pulling latest frontend code', 'command' => 'git pull --ff-only'],
     ['label' => 'Installing frontend dependencies', 'command' => $npmCommand.' ci --no-audit --no-fund'],
