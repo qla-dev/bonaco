@@ -135,8 +135,11 @@ $currentPath = (string) (getenv('PATH') ?: '/usr/local/bin:/usr/bin:/bin');
 putenv('PATH='.$nodeBinDir.PATH_SEPARATOR.$currentPath);
 $npmCommand = escapeshellarg($npm);
 
+$requestHost = strtolower(explode(':', $_SERVER['HTTP_HOST'] ?? '', 2)[0]);
 $requestUri = $_SERVER['REQUEST_URI'] ?? '';
-$buildScript = preg_match('#^/bonaco/#', $requestUri) ? 'build:qla' : 'build';
+$isQlaPreview = in_array($requestHost, ['qla.dev', 'www.qla.dev'], true)
+    && str_starts_with($requestUri, '/bonaco/');
+$buildScript = $isQlaPreview ? 'build:qla' : 'build';
 
 $commands = [
     ['label' => 'Pulling latest frontend code', 'command' => 'git pull --ff-only'],
