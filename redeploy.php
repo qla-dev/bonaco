@@ -147,13 +147,18 @@ if ($goMaxProcs === false || $goMaxProcs === '') {
     putenv('GOMAXPROCS=2');
 }
 
-$commands = [
+$buildOnly = ($_GET['build-only'] ?? '') === '1';
+$commands = $buildOnly ? [] : [
     ['label' => 'Pulling latest frontend code', 'command' => 'git pull --ff-only'],
     ['label' => 'Installing frontend dependencies', 'command' => $npmCommand.' ci --no-audit --no-fund'],
-    ['label' => 'Building Bonaco Media frontend', 'command' => $npmCommand.' run '.$buildScript],
 ];
+$commands[] = ['label' => 'Building Bonaco Media frontend', 'command' => $npmCommand.' run '.$buildScript];
 
 $startedAt = time();
+
+if ($buildOnly) {
+    $write("Build-only mode: using the existing checkout and dependencies.\n");
+}
 
 foreach ($commands as $step) {
     $write("\n=== {$step['label']} ===\n");
