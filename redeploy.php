@@ -142,6 +142,7 @@ $isQlaPreview = in_array($requestHost, ['qla.dev', 'www.qla.dev'], true)
 $buildScript = $isQlaPreview ? 'build:qla' : 'build';
 
 // Limit esbuild's Go scheduler on shared hosts with a low process limit.
+putenv('BONACO_LINK_MEDIA=1');
 $goMaxProcs = getenv('GOMAXPROCS');
 if ($goMaxProcs === false || $goMaxProcs === '') {
     putenv('GOMAXPROCS=2');

@@ -1,5 +1,5 @@
-import { cpSync } from 'node:fs';
-import { relative, resolve } from 'node:path';
+import { cpSync, linkSync, lstatSync } from 'node:fs';
+import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -22,7 +22,19 @@ function copyPublicAssets(): Plugin {
         recursive: true,
         filter(source) {
           const urlPath = `/${relative(publicDir, source).replaceAll('\\', '/')}`;
-          return !urlPath.startsWith('/video/bonaco-craft-') || heroVideos.has(urlPath);
+          if (urlPath.startsWith('/video/bonaco-craft-') && !heroVideos.has(urlPath)) return false;
+          // The web host keeps public/ and dist/ on the same filesystem. Link the
+          // static media into the build to avoid copying large videos on every deploy.
+          if (process.env.BONACO_LINK_MEDIA === '1' && /^\/(media|video|img)\//.test(urlPath) && lstatSync(source).isFile()) {
+            try {
+              linkSync(source, join(dir, urlPath));
+              return false;
+            } catch (error) {
+              const code = (error as NodeJS.ErrnoException).code;
+              if (!['EXDEV', 'EPERM', 'EACCES', 'EMLINK', 'ENOTSUP', 'EEXIST'].includes(code ?? '')) throw error;
+            }
+          }
+          return true;
         },
       });
     },
