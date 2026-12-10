@@ -10,8 +10,12 @@ DirectoryIndex index.html dist/index.html
     <FilesMatch "\.(html|php)$">
         Header set Cache-Control "private, no-store, no-cache, must-revalidate"
     </FilesMatch>
-    <If "%{REQUEST_URI} =~ m#^/(assets|img)/#">
+    <If "%{REQUEST_URI} =~ m#^/(?:dist/)?assets/#">
         Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+    # Revalidate stable media URLs after one day.
+    <If "%{REQUEST_URI} =~ m#^/(?:dist/)?(?:img|media|video)/#">
+        Header set Cache-Control "public, max-age=86400"
     </If>
 </IfModule>
 

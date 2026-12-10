@@ -1,8 +1,8 @@
 import type { Project } from '../types';
 export const WORK_FILTERS = ['Sve', 'Društvene mreže', 'Event', 'Grafički dizajn', 'Web dizajn', 'Foto i video', 'OOH / DOOH', 'Kampanje'];
 export const WORK_ORDER: Record<string, string[]> = {
-  Sve: ['summer-lounge', 'bh-posta', 'asa-banka', 'jovs', 'symbol', 'omega-orasi'],
-  'Društvene mreže': ['summer-lounge', 'bh-posta', 'asa-banka', 'jovs', 'symbol', 'omega-orasi'],
+  Sve: ['summer-lounge', 'bh-posta', 'asa-banka', 'symbol', 'omega-orasi'],
+  'Društvene mreže': ['summer-lounge', 'bh-posta', 'asa-banka', 'symbol', 'omega-orasi'],
   'Foto i video': ['medicana', 'bh-posta', 'golf-klub-sarajevo', 'protech', 'asa-banka', 'symbol', 'summer-lounge', 'bonaco-craft'],
   Event: ['jovs', 'golf-klub-sarajevo', 'summer-lounge'],
   'Grafički dizajn': ['symbol-dzeko', 'summer-wine-lounge', 'symbol-tas', 'summer-lounge-identitet', 'symbol-dukserice', 'bonaco-craft'],
@@ -21,7 +21,7 @@ export const STRIP_FOCUS: Record<string, { desktop: string; mobile: string }> = 
   'peoples': { desktop: '70% 44%', mobile: '75% 45%' },
   'omega-orasi': { desktop: '50% 52%', mobile: '50% 50%' },
 };
-export const STRIP_FULL_ARTWORK = ['symbol-dzeko', 'symbol-dukserice', 'symbol-tas', 'summer-lounge-identitet', 'summer-wine-lounge', 'rooms-hr', 'skuter', 'bunjo-grupacija', 'max-media', 'opel-dooh', 'zmaj', 'jovs-bilbordi', 'ecomm', 'omega-orasi', 'omega-zelene-doline', 'flok', 'peoples'];
+export const STRIP_FULL_ARTWORK = ['symbol-dzeko', 'symbol-dukserice', 'symbol-tas', 'summer-lounge-identitet', 'summer-wine-lounge', 'rooms-hr', 'skuter', 'bunjo-grupacija', 'max-media', 'opel-dooh', 'zmaj', 'ecomm', 'omega-orasi', 'omega-zelene-doline', 'flok', 'peoples'];
 
 // Supplied banners fill their image window without a nested frame or backdrop.
 export const BANNER_COVERS: Record<string, { position: string; wide?: boolean }> = {

@@ -767,34 +767,6 @@ export const PORTFOLIO_2026: Project[] = [
       "results": []
     }
   },
-  {
-    "slug": "jovs-bilbordi",
-    "client": "JOVS · Bilbordi",
-    "title": "Brend u ritmu grada.",
-    "categories": [
-      "OOH / DOOH"
-    ],
-    "cover": "/media/portfolio/jovs-central-building.webp",
-    "coverAlt": "JOVS · Bilbordi — odabrani rad",
-    "summary": "JOVS kampanja u gradskom prostoru: fasadni oglasi, bilbordi i LED ekrani. Različiti formati povezuju isti proizvod i vizuelni identitet.",
-    "task": "JOVS kampanja u gradskom prostoru: fasadni oglasi, bilbordi i LED ekrani. Različiti formati povezuju isti proizvod i vizuelni identitet.",
-    "work": [
-      "Prilagodba kampanjskih vizuala",
-      "OOH i DOOH formati"
-    ],
-    "results": [],
-    "en": {
-      "title": "A brand in the rhythm of the city.",
-      "coverAlt": "JOVS · Bilbordi — selected work",
-      "summary": "JOVS in public space: building displays, billboards and LED screens. Different formats connect the same product and visual identity.",
-      "task": "JOVS in public space: building displays, billboards and LED screens. Different formats connect the same product and visual identity.",
-      "work": [
-        "Campaign visual adaptations",
-        "OOH and DOOH formats"
-      ],
-      "results": []
-    }
-  }
 ];
 export const PROJECT_PHOTOS: Record<string,string[]> = {
   "summer-lounge": [
@@ -873,10 +845,6 @@ export const PROJECT_PHOTOS: Record<string,string[]> = {
     "/media/portfolio/wine-atmosphere-2026-tasting.webp"
   ],
   "opel-dooh": [],
-  "jovs-bilbordi": [
-    "/media/portfolio/jovs-building-billboard.webp",
-    "/media/portfolio/jovs-city-led.webp"
-  ],
   "bonaco-craft": [
     "/media/portfolio/bonaco-craft-v23-desktop-dance.jpg",
     "/media/portfolio/bonaco-craft-v23-desktop-outro.jpg",
@@ -914,7 +882,6 @@ export const PROJECT_FOCUS: Record<string,string> = {
   "summer-lounge-identitet": "50% 50%",
   "summer-wine-lounge": "50% 18%",
   "opel-dooh": "50% 50%",
-  "jovs-bilbordi": "50% 50%",
   "bonaco-craft": "50% 50%",
   "peoples": "75% 50%"
 };

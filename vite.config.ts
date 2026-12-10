@@ -7,6 +7,7 @@ import { HERO_MEDIA } from './data/heroMedia';
 
 function copyPublicAssets(): Plugin {
   const heroVideos = new Set(Object.values(HERO_MEDIA).flatMap(({ mp4, webm }) => [mp4, webm]));
+  heroVideos.add(HERO_MEDIA.mobile.compactMp4);
   let publicDir: string;
   return {
     name: 'bonaco-public-assets',

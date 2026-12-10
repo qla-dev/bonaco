@@ -13,6 +13,14 @@ export default function HeroReel() {
   const ref = useRef<HTMLVideoElement>(null);
   const section = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(true);
+  // Keep the approved V25 poster visible while the rest of the page loads.
+  const [ready, setReady] = useState(() => document.readyState === 'complete');
+  useEffect(() => {
+    if (document.readyState === 'complete') { setReady(true); return; }
+    const onLoad = () => setReady(true);
+    window.addEventListener('load', onLoad);
+    return () => window.removeEventListener('load', onLoad);
+  }, []);
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
     if (section.current) observer.observe(section.current);
@@ -27,22 +35,28 @@ export default function HeroReel() {
   const format = mobile ? 'mobile' : 'desktop';
   const film = HERO_MEDIA[format];
   useEffect(() => {
+    if (ready) ref.current?.load();
+  }, [ready, format]);
+  useEffect(() => {
+    if (!ready) return;
     const video = ref.current;
     if (!video) return;
     if (paused || !visible) video.pause();
     else void video.play().catch(error => { if (error.name !== 'AbortError') setPaused(true); });
-  }, [mobile, paused, visible]);
+  }, [ready, mobile, paused, visible]);
   return <section ref={section} className="hv creative-reel" aria-label={t('Bonaco video', 'Bonaco film')}>
-    <video key={format} ref={ref} className="reel-picture" muted={muted} autoPlay loop playsInline preload="auto"
+    <video key={format} ref={ref} className="reel-picture" muted={muted} loop playsInline preload={ready ? 'metadata' : 'none'}
       poster={asset(film.poster)}
       aria-label="Bonaco · Craft">
-      <source src={asset(film.webm)} type="video/webm" />
-      <source src={asset(film.mp4)} type="video/mp4" />
+      {ready && mobile && <source media="(max-width: 480px) and (max-resolution: 2dppx)"
+        src={asset(HERO_MEDIA.mobile.compactMp4)} type="video/mp4" />}
+      {ready && <source src={asset(film.mp4)} type="video/mp4" />}
+      {ready && <source src={asset(film.webm)} type="video/webm" />}
     </video>
     <div className="reel-controls">
       <button className="reel-sound" type="button" aria-pressed={!muted} onClick={() => {
         const next = !muted;
-        if (ref.current) { ref.current.muted = next; if (!paused) void ref.current.play().catch(() => setPaused(true)); }
+        if (ref.current) { ref.current.muted = next; if (ready && !paused) void ref.current.play().catch(() => setPaused(true)); }
         setMuted(next);
       }} aria-label={muted ? t('Uključi muziku', 'Enable music') : t('Isključi muziku', 'Mute music')}>
         {muted ? <VolumeX size={20} aria-hidden="true" /> : <Volume2 size={20} aria-hidden="true" />}
