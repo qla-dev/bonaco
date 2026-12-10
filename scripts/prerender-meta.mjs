@@ -15,10 +15,11 @@ const entry = path.join(ROOT, 'scripts/.prerender-data.ts');
 fs.writeFileSync(entry, `
 export { PROJECTS } from '../data/projects';
 export { POSTS } from '../data/posts.generated';
+export { HERO_MEDIA, HERO_PORTRAIT, HERO_COMPACT, COMPACT_POSTER } from '../data/heroMedia';
 `);
 const out = path.join(ROOT, 'scripts/.prerender-data.mjs');
 await build({ entryPoints: [entry], bundle: true, format: 'esm', platform: 'node', outfile: out, logLevel: 'error' });
-const { PROJECTS, POSTS } = await import(pathToFileURL(out).href + `?t=${Date.now()}`);
+const { PROJECTS, POSTS, HERO_MEDIA, HERO_PORTRAIT, HERO_COMPACT, COMPACT_POSTER } = await import(pathToFileURL(out).href + `?t=${Date.now()}`);
 fs.rmSync(entry); fs.rmSync(out);
 
 const BS_DESC = 'Bonaco Media je full-service marketinška agencija iz Sarajeva: strategija i kampanje, društvene mreže, dizajn i branding, foto i video, web dizajn, OOH. Uz Bonexis AI rješenja.';
@@ -63,6 +64,15 @@ const routes = [
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
+const BASE = process.argv[2] || '/';
+const posterUrl = poster => esc(BASE + poster.slice(1));
+// Match the video framing before React mounts, using only the poster for this viewport.
+const homePoster = `<div id="root"><div class="bonaco-creative" aria-hidden="true"><div class="hv creative-reel">
+  <picture><source media="${HERO_COMPACT}" srcset="${posterUrl(COMPACT_POSTER)}">
+    <source media="${HERO_PORTRAIT}" srcset="${posterUrl(HERO_MEDIA.mobile.poster)}">
+    <img class="reel-picture" src="${posterUrl(HERO_MEDIA.desktop.poster)}" alt="" fetchpriority="high">
+  </picture>
+</div></div></div>`;
 const START = '<!-- meta:start', END = '<!-- meta:end -->';
 if (!template.includes(START) || !template.includes(END)) throw new Error('index.html nema meta:start/meta:end blok');
 
@@ -70,6 +80,9 @@ for (const r of routes) {
   const url = SITE + r.path;
   const img = r.image ? (r.image.startsWith('http') ? r.image : SITE + r.image) : `${SITE}/og-default.jpg`;
   const block = [
+    ...((r.path === '/' || r.path === '/en/') ? [
+      `<link rel="preload" as="image" fetchpriority="high" media="${HERO_COMPACT}" href="${posterUrl(COMPACT_POSTER)}" />`,
+    ] : []),
     `<title>${esc(r.title)}</title>`,
     `<meta name="description" content="${esc(r.description)}" />`,
     `<link rel="canonical" href="${url}" />`,
@@ -87,6 +100,7 @@ for (const r of routes) {
   ].join('\n    ');
   let html = template.slice(0, template.indexOf(START)) + block + template.slice(template.indexOf(END) + END.length);
   if (r.lang === 'en') html = html.replace('<html lang="bs">', '<html lang="en">');
+  if (r.path === '/' || r.path === '/en/') html = html.replace('<div id="root"></div>', homePoster);
   const file = path.join(DIST, r.path, 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
@@ -94,7 +108,6 @@ for (const r of routes) {
 
 // dist/.htaccess: radi i kad je dist servirán ispod podputanje (qla.dev/bonaco) i na rootu.
 // Folder bez kose crte dobija je ovdje (sa base), prije nego mod_dir doda internu dist/ putanju.
-const BASE = process.argv[2] || '/';
 fs.writeFileSync(path.join(DIST, '.htaccess'), `Options -Indexes
 DirectoryIndex index.html
 

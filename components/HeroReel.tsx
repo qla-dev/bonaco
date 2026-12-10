@@ -2,38 +2,59 @@ import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { asset } from '../lib/asset';
 import { useLang } from '../lib/i18n';
-import { HERO_MEDIA } from '../data/heroMedia';
+import { COMPACT_POSTER, HERO_COMPACT, HERO_MEDIA, HERO_PORTRAIT } from '../data/heroMedia';
+
+function heroSize() {
+  if (matchMedia(HERO_COMPACT).matches) return 'compact';
+  return matchMedia(HERO_PORTRAIT).matches ? 'mobile' : 'desktop';
+}
 
 // The latest finished film, with separate desktop and portrait compositions.
 export default function HeroReel() {
   const { t } = useLang();
   const [paused, setPaused] = useState(false);
   const [muted, setMuted] = useState(true);
-  const [mobile, setMobile] = useState(() => matchMedia('(max-width: 960px) and (orientation: portrait)').matches);
+  const [size, setSize] = useState(heroSize);
   const ref = useRef<HTMLVideoElement>(null);
   const section = useRef<HTMLElement>(null);
-  const [visible, setVisible] = useState(true);
-  // Keep the approved V25 poster visible while the rest of the page loads.
-  const [ready, setReady] = useState(() => document.readyState === 'complete');
-  useEffect(() => {
-    if (document.readyState === 'complete') { setReady(true); return; }
-    const onLoad = () => setReady(true);
-    window.addEventListener('load', onLoad);
-    return () => window.removeEventListener('load', onLoad);
-  }, []);
+  const [visible, setVisible] = useState(false);
+  const [readyPoster, setReadyPoster] = useState('');
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
     if (section.current) observer.observe(section.current);
     return () => observer.disconnect();
   }, []);
   useEffect(() => {
-    const query = matchMedia('(max-width: 960px) and (orientation: portrait)');
-    const update = () => setMobile(query.matches);
-    query.addEventListener('change', update);
-    return () => query.removeEventListener('change', update);
+    const queries = [matchMedia(HERO_COMPACT), matchMedia(HERO_PORTRAIT)];
+    const update = () => setSize(heroSize());
+    queries.forEach(query => query.addEventListener('change', update));
+    return () => queries.forEach(query => query.removeEventListener('change', update));
   }, []);
+  const mobile = size !== 'desktop';
   const format = mobile ? 'mobile' : 'desktop';
   const film = HERO_MEDIA[format];
+  const poster = asset(size === 'compact' ? COMPACT_POSTER : film.poster);
+  const ready = readyPoster === poster;
+  useEffect(() => {
+    if (!visible || ready) return;
+    let active = true;
+    let frame = 0;
+    const image = new Image();
+    image.src = poster;
+    // Give the poster a paint before the movie competes for bandwidth. An image
+    // failure must still allow the film to play.
+    const startAfterPaint = () => {
+      if (!active) return;
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => setReadyPoster(poster));
+      });
+    };
+    image.decode().then(startAfterPaint, startAfterPaint);
+    return () => {
+      active = false;
+      cancelAnimationFrame(frame);
+    };
+  }, [poster, visible, ready]);
   useEffect(() => {
     if (ready) ref.current?.load();
   }, [ready, format]);
@@ -45,10 +66,10 @@ export default function HeroReel() {
     else void video.play().catch(error => { if (error.name !== 'AbortError') setPaused(true); });
   }, [ready, mobile, paused, visible]);
   return <section ref={section} className="hv creative-reel" aria-label={t('Bonaco video', 'Bonaco film')}>
-    <video key={format} ref={ref} className="reel-picture" muted={muted} loop playsInline preload={ready ? 'metadata' : 'none'}
-      poster={asset(film.poster)}
+    <video key={size} ref={ref} className="reel-picture" muted={muted} loop playsInline preload={ready ? 'metadata' : 'none'}
+      poster={poster}
       aria-label="Bonaco · Craft">
-      {ready && mobile && <source media="(max-width: 480px) and (max-resolution: 2dppx)"
+      {ready && mobile && <source media={HERO_COMPACT}
         src={asset(HERO_MEDIA.mobile.compactMp4)} type="video/mp4" />}
       {ready && <source src={asset(film.mp4)} type="video/mp4" />}
       {ready && <source src={asset(film.webm)} type="video/webm" />}
