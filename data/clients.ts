@@ -48,11 +48,6 @@ export const CLIENTS: { id: string; name: string; logo: string }[] = [
     "logo": "/media/clients/Protech.png"
   },
   {
-    "id": "jovs",
-    "name": "JOVS",
-    "logo": "/media/clients/JOVS.png"
-  },
-  {
     "id": "summer-lounge",
     "name": "Summer Lounge",
     "logo": "/media/clients/SummerLounge.png"
