@@ -44,8 +44,9 @@ export default function ProjectPage() {
   const framed = projectNeedsFrame(project);
   const coverImage = <ProjectVisual project={project} alt={copy.coverAlt} loading="eager" />;
   const detail = PROJECT_DETAILS[project.slug];
-  const index = PORTFOLIO_2026.findIndex(item => item.slug === project.slug);
-  const next = PORTFOLIO_2026[(index + 1) % PORTFOLIO_2026.length];
+  const relatedProjects = PORTFOLIO_2026.filter(item => item.slug !== 'jovs');
+  const index = relatedProjects.findIndex(item => item.slug === project.slug);
+  const next = relatedProjects[(index + 1) % relatedProjects.length];
   const current = examples[selected];
   const coverFilmIndex = examples.findIndex(example => example.kind === 'video' && example.src === project.cover);
   const gallery = examples.map((example, index) => ({ example, index })).filter(item => item.index !== coverFilmIndex);
